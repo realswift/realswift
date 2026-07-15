@@ -1,0 +1,27 @@
+id,name,brand,category,price,currency,imageUrl,retailerUrl,size,description
+p001,Oversized Wollen Trenchcoat,Nordic Studio,Dames Kleding,149.95,EUR,https://picsum.photos/seed/p001-trenchcoat/600/800,https://example.com/product/p001,M,"Lange trenchcoat in wolmix, ideaal voor tussenseizoen."
+p002,Geribbelde Coltrui,Nordic Studio,Dames Kleding,39.99,EUR,https://picsum.photos/seed/p002-coltrui/600/800,https://example.com/product/p002,S,Zachte coltrui met ribstructuur.
+p003,Wide Leg Jeans,Denim Union,Dames Kleding,79.5,EUR,https://picsum.photos/seed/p003-jeans/600/800,https://example.com/product/p003,29,Hoge taille wide-leg jeans in vintage wassing.
+p004,Zijden Blouse,Maison Claire,Dames Kleding,89.0,EUR,https://picsum.photos/seed/p004-blouse/600/800,https://example.com/product/p004,M,Blouse van 100% zijde met parelmoeren knopen.
+p005,Gebreide Cardigan,Nordic Studio,Dames Kleding,64.95,EUR,https://picsum.photos/seed/p005-cardigan/600/800,https://example.com/product/p005,L,Lange cardigan met ceintuur.
+p006,Linnen Overhemd,Coastline,Heren Kleding,54.5,EUR,https://picsum.photos/seed/p006-overhemd/600/800,https://example.com/product/p006,L,Ademend linnen overhemd, regular fit.
+p007,Slim Fit Chino,Denim Union,Heren Kleding,59.99,EUR,https://picsum.photos/seed/p007-chino/600/800,https://example.com/product/p007,32,Stretch chino broek in slim fit.
+p008,Bomberjack,Urban Forge,Heren Kleding,119.0,EUR,https://picsum.photos/seed/p008-bomber/600/800,https://example.com/product/p008,XL,Waterafstotend bomberjack met geribde boorden.
+p009,Merinowollen Trui,Nordic Studio,Heren Kleding,74.95,EUR,https://picsum.photos/seed/p009-trui/600/800,https://example.com/product/p009,M,Fijngebreide trui van 100% merinowol.
+p010,Katoenen T-shirt Set (3-pack),Coastline,Heren Kleding,29.99,EUR,https://picsum.photos/seed/p010-tshirt/600/800,https://example.com/product/p010,L,Set van drie basic t-shirts in zwaar katoen.
+p011,Witte Leren Sneakers,Urban Forge,Schoenen,109.0,EUR,https://picsum.photos/seed/p011-sneakers/600/800,https://example.com/product/p011,42,Minimalistische sneaker van volnerf leer.
+p012,Chelsea Boots,Heritage & Co,Schoenen,159.95,EUR,https://picsum.photos/seed/p012-chelsea/600/800,https://example.com/product/p012,43,Klassieke chelsea boots met elastische zijpanelen.
+p013,Hardloopschoenen Pro,Velocity,Sportkleding,134.5,EUR,https://picsum.photos/seed/p013-running/600/800,https://example.com/product/p013,41,Lichtgewicht hardloopschoen met responsieve demping.
+p014,Espadrilles,Coastline,Schoenen,44.95,EUR,https://picsum.photos/seed/p014-espadrilles/600/800,https://example.com/product/p014,38,Zomerse espadrilles met jute zool.
+p015,Enkellaarsjes Suede,Heritage & Co,Schoenen,124.0,EUR,https://picsum.photos/seed/p015-laarsjes/600/800,https://example.com/product/p015,39,Suede enkellaarsjes met blokhak.
+p016,Leren Crossbody Tas,Maison Claire,Tassen,99.0,EUR,https://picsum.photos/seed/p016-crossbody/600/800,https://example.com/product/p016,One size,Compacte crossbody tas van soepel leer.
+p017,Weekendtas Canvas,Urban Forge,Tassen,84.95,EUR,https://picsum.photos/seed/p017-weekendtas/600/800,https://example.com/product/p017,One size,Ruime weekendtas van gewaxt canvas.
+p018,Rugzak Laptop 15 inch,Velocity,Tassen,69.5,EUR,https://picsum.photos/seed/p018-rugzak/600/800,https://example.com/product/p018,One size,Waterafstotende rugzak met apart laptopvak.
+p019,Clutch met Ketting,Maison Claire,Tassen,54.0,EUR,https://picsum.photos/seed/p019-clutch/600/800,https://example.com/product/p019,One size,Elegante avondclutch met afneembare ketting.
+p020,Zonnebril Ronde Montuur,Heritage & Co,Accessoires,79.95,EUR,https://picsum.photos/seed/p020-zonnebril/600/800,https://example.com/product/p020,One size,Acetaat zonnebril met UV400-bescherming.
+p021,Zijden Sjaal,Maison Claire,Accessoires,34.5,EUR,https://picsum.photos/seed/p021-sjaal/600/800,https://example.com/product/p021,One size,Vierkante sjaal met botanische print.
+p022,Leren Riem,Coastline,Accessoires,29.95,EUR,https://picsum.photos/seed/p022-riem/600/800,https://example.com/product/p022,90,Handgemaakte riem van volnerf leer.
+p023,Horloge Minimalist,Heritage & Co,Accessoires,149.0,EUR,https://picsum.photos/seed/p023-horloge/600/800,https://example.com/product/p023,One size,Horloge met mesh-bandje en mineraalglas.
+p024,Sportlegging High Waist,Velocity,Sportkleding,49.99,EUR,https://picsum.photos/seed/p024-legging/600/800,https://example.com/product/p024,M,Naadloze legging met compressie-effect.
+p025,Trainingsjack Zip-up,Velocity,Sportkleding,64.95,EUR,https://picsum.photos/seed/p025-trainingsjack/600/800,https://example.com/product/p025,L,Ademend trainingsjack met duimgaten.
+p026,Beanie Rib Knit,Urban Forge,Accessoires,19.95,EUR,https://picsum.photos/seed/p026-beanie/600/800,https://example.com/product/p026,One size,Warme geribde muts van acryl-wolmix.
