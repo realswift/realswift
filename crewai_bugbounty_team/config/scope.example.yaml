@@ -1,0 +1,39 @@
+# Copy this file to config/scope.yaml and fill it in with the details of a
+# bug bounty program you are actually authorized to test.
+#
+# Every recon tool the crew uses checks a target against this file BEFORE
+# making any request. Targets that are not listed under authorized_domains,
+# or that match out_of_scope, are refused.
+
+program_name: "Example Corp Bug Bounty"
+program_url: "https://example.com/security/bug-bounty-policy"
+
+# Domains/hosts you are explicitly authorized to test. Supports a leading
+# "*." wildcard for subdomains.
+authorized_domains:
+  - "example.com"
+  - "*.example.com"
+
+# Anything here is always refused, even if it matches authorized_domains
+# (e.g. shared infrastructure, third-party vendors, staging systems the
+# program excludes).
+out_of_scope:
+  - "internal.example.com"
+  - "vendor.example.com"
+
+# Testing types allowed by the program's rules of engagement. The recon
+# agent is instructed to stay within these.
+allowed_test_types:
+  - "passive recon"
+  - "http header / configuration review"
+  - "publicly documented CVE matching"
+
+disallowed_test_types:
+  - "denial of service"
+  - "social engineering"
+  - "physical access"
+  - "automated mass scanning"
+
+notes: >
+  Only test assets explicitly listed above, and only using the allowed
+  test types. When in doubt, do not test it.

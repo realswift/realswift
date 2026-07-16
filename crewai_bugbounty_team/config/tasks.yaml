@@ -1,0 +1,65 @@
+recon_task:
+  description: >
+    Investigate {target} for the bug bounty program described in the scope
+    file. Use the scope_check tool first to confirm {target} is authorized.
+    If it is not authorized, stop immediately and report that instead of
+    any findings. If it is authorized, use the http_recon tool (and the
+    web_search tool if available) to gather passive, non-intrusive evidence
+    only — response headers, security misconfigurations, exposed
+    directories/files that are safe to request, outdated/known-vulnerable
+    software versions, etc. Never attempt exploitation, brute forcing, or
+    high-volume requests. Produce a list of candidate leads, each with the
+    exact evidence you observed (not assumptions).
+  expected_output: >
+    A numbered list of candidate leads for {target}. Each lead states: what
+    was observed, the exact evidence (header value, response snippet, URL),
+    and why it might be a vulnerability. If {target} is out of scope, say
+    so explicitly and produce no leads.
+  agent: recon_specialist
+
+triage_task:
+  description: >
+    Review every lead produced for {target}. Reject anything that is
+    speculation without evidence, duplicates a known non-issue, or falls
+    under disallowed test types. For each lead that survives, assign a
+    severity (Critical/High/Medium/Low/Informational) with a short CVSS-style
+    justification. If no lead survives triage, say so clearly instead of
+    inventing a finding.
+  expected_output: >
+    A short list of validated findings for {target}, each with: title,
+    severity, justification for that severity, and the supporting evidence
+    carried over from recon. Anything rejected should be listed separately
+    with a one-line rejection reason.
+  agent: vulnerability_analyst
+  context:
+    - recon_task
+
+documentation_task:
+  description: >
+    Write a complete bug bounty report for each validated finding on
+    {target}. Follow this structure exactly: Title, Severity, Affected
+    Asset, Summary, Steps to Reproduce (numbered), Evidence, Impact,
+    Suggested Remediation, References (if any). Write it so a triager with
+    no prior context can reproduce and confirm the issue from your steps
+    alone. If there are no validated findings, produce a short note saying
+    so instead of a report.
+  expected_output: >
+    One complete Markdown report per validated finding, each following the
+    required section structure exactly.
+  agent: report_writer
+  context:
+    - triage_task
+
+storage_task:
+  description: >
+    For each finished report, call the save_report tool to write it to
+    disk and the store_finding tool to record it in the findings database
+    with its title, target ({target}), severity, and status "draft". If
+    there were no validated findings, do not create any records — just
+    confirm that nothing was stored and why.
+  expected_output: >
+    Confirmation for each report saved, including the file path returned
+    by save_report and the database record id returned by store_finding.
+  agent: archivist
+  context:
+    - documentation_task

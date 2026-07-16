@@ -1,0 +1,9 @@
+.env
+config/scope.yaml
+storage/*.db
+reports/*.md
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
