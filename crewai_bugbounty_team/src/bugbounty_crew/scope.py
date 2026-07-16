@@ -43,6 +43,20 @@ def load_scope() -> dict:
     return data
 
 
+def required_user_agent() -> str:
+    """Build a User-Agent string honoring any program-mandated suffix.
+
+    Several bug bounty programs require a specific User-Agent (marker) on
+    all test traffic so it can be identified/allow-listed. Set
+    `required_user_agent_suffix` in config/scope.yaml when a program
+    requires this.
+    """
+    scope = load_scope()
+    suffix = scope.get("required_user_agent_suffix")
+    base = "bugbounty-crew/0.1 (+passive-recon)"
+    return f"{base} {suffix}" if suffix else base
+
+
 def _hostname(target: str) -> str:
     target = target.strip()
     if "://" not in target:

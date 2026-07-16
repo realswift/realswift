@@ -2,7 +2,7 @@ from crewai.tools import BaseTool
 from pydantic import BaseModel, Field
 import requests
 
-from bugbounty_crew.scope import check_scope
+from bugbounty_crew.scope import check_scope, required_user_agent
 
 REQUEST_TIMEOUT = 10
 SAFE_PATHS = ["/", "/robots.txt", "/.well-known/security.txt"]
@@ -40,12 +40,13 @@ class HttpReconTool(BaseTool):
 
         base = target if "://" in target else f"https://{target}"
         base = base.rstrip("/")
+        headers = {"User-Agent": required_user_agent()}
 
         lines = [f"Passive HTTP recon for {base}:"]
         for path in SAFE_PATHS:
             url = f"{base}{path}"
             try:
-                resp = requests.get(url, timeout=REQUEST_TIMEOUT, allow_redirects=True)
+                resp = requests.get(url, headers=headers, timeout=REQUEST_TIMEOUT, allow_redirects=True)
             except requests.RequestException as exc:
                 lines.append(f"- GET {path}: request failed ({exc})")
                 continue
