@@ -3,6 +3,7 @@ from crewai.project import CrewBase, agent, crew, task
 
 from bugbounty_crew.tools.recon_tool import HttpReconTool
 from bugbounty_crew.tools.report_tool import SaveReportTool
+from bugbounty_crew.tools.review_tool import ListFindingsTool, LogEfficiencyNoteTool
 from bugbounty_crew.tools.scope_tool import ScopeCheckTool
 from bugbounty_crew.tools.storage_tool import StoreFindingTool
 
@@ -37,6 +38,14 @@ class BugBountyCrew:
         )
 
     @agent
+    def quality_reviewer(self) -> Agent:
+        return Agent(
+            config=self.agents_config["quality_reviewer"],
+            tools=[ListFindingsTool(), LogEfficiencyNoteTool()],
+            verbose=True,
+        )
+
+    @agent
     def archivist(self) -> Agent:
         return Agent(
             config=self.agents_config["archivist"],
@@ -55,6 +64,10 @@ class BugBountyCrew:
     @task
     def documentation_task(self) -> Task:
         return Task(config=self.tasks_config["documentation_task"])
+
+    @task
+    def review_task(self) -> Task:
+        return Task(config=self.tasks_config["review_task"])
 
     @task
     def storage_task(self) -> Task:

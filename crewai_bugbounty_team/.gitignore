@@ -1,6 +1,7 @@
 .env
 config/scope.yaml
 storage/*.db
+storage/*.md
 reports/*.md
 __pycache__/
 *.pyc

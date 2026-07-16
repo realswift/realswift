@@ -1,6 +1,6 @@
 # Bug Bounty CrewAI Team
 
-A [CrewAI](https://docs.crewai.com/) team of four agents that works a bug
+A [CrewAI](https://docs.crewai.com/) team of five agents that works a bug
 bounty target end to end:
 
 1. **Recon Specialist** — checks the target against your scope file, then
@@ -10,8 +10,13 @@ bounty target end to end:
    real evidence or outside the rules of engagement, assigns severity.
 3. **Report Writer** — turns each validated finding into a complete,
    reproducible Markdown report.
-4. **Archivist** — saves the report to `reports/` and records it in a
-   local SQLite database (`storage/findings.db`) so nothing gets lost or
+4. **QA & Crew Efficiency Lead** — reviews every report for completeness
+   and severity accuracy, checks the database so the crew never files a
+   duplicate, delegates weak work back to the responsible agent for a
+   redo, and logs concrete process-improvement notes so later runs need
+   fewer revision cycles.
+5. **Archivist** — saves each approved report to `reports/` and records it
+   in a local SQLite database (`storage/findings.db`) so nothing lost or
    submitted twice.
 
 ## ⚠️ Authorized use only
@@ -63,7 +68,7 @@ python -m bugbounty_crew.main list --target app.example.com
 ```
 config/
   agents.yaml       # role/goal/backstory for each agent
-  tasks.yaml        # the recon -> triage -> document -> store pipeline
+  tasks.yaml        # recon -> triage -> document -> review -> store pipeline
   scope.example.yaml  # copy to scope.yaml and fill in your program
 src/bugbounty_crew/
   crew.py           # CrewBase wiring agents + tasks together
@@ -74,10 +79,21 @@ src/bugbounty_crew/
     scope_tool.py   # scope_check tool
     recon_tool.py   # http_recon tool (passive, 3 requests max)
     report_tool.py  # save_report tool (writes Markdown to reports/)
+    review_tool.py  # list_findings (dedupe) + log_efficiency_note tools
     storage_tool.py # store_finding tool (writes to findings.db)
 reports/            # generated reports (git-ignored, .gitkeep tracked)
-storage/            # findings.db (git-ignored, .gitkeep tracked)
+storage/            # findings.db + process_notes.md (git-ignored, .gitkeep tracked)
 ```
+
+## The efficiency log
+
+Every run, the QA reviewer appends at least one concrete observation to
+`storage/process_notes.md` — what slowed the run down, what needed a
+revision cycle, what evidence was too vague to act on. Skim that file
+occasionally and fold the recurring patterns back into `config/agents.yaml`
+/ `config/tasks.yaml` (e.g. tightening the recon task's evidence
+requirements) so the crew genuinely gets faster over time instead of just
+generating advice nobody reads.
 
 ## Extending recon
 

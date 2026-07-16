@@ -50,16 +50,52 @@ documentation_task:
   context:
     - triage_task
 
+review_task:
+  description: >
+    Review every report produced for {target} before it is allowed into
+    storage. For each report: (1) check it has all required sections
+    (Title, Severity, Affected Asset, Summary, Steps to Reproduce,
+    Evidence, Impact, Suggested Remediation) and that reproduction steps
+    are concrete enough to follow without guessing; (2) check the severity
+    is actually supported by the evidence, not inflated or understated;
+    (3) call list_findings for {target} and reject any report that
+    duplicates an already-stored finding. If a report fails any of these
+    checks, delegate it back to the responsible teammate (report_writer
+    for structure/clarity issues, vulnerability_analyst for severity or
+    evidence issues) with specific feedback, and re-review the result
+    rather than passing a weak report through. Once every report has a
+    final verdict, call log_efficiency_note at least once with a concrete,
+    reusable observation about what slowed this run down or produced weak
+    first-pass output (e.g. recon evidence that was too vague for triage
+    to use, a severity call that needed correction, a report that missed
+    a required section) so future runs of this crew need fewer revision
+    cycles. If there were no reports to review, skip straight to logging
+    an efficiency note about the earlier stages instead.
+  expected_output: >
+    For each report on {target}: a verdict of APPROVED, REVISED (with what
+    changed), or REJECTED-DUPLICATE (with the id of the existing finding
+    it duplicates), followed by confirmation that an efficiency note was
+    logged via log_efficiency_note.
+  agent: quality_reviewer
+  context:
+    - recon_task
+    - triage_task
+    - documentation_task
+
 storage_task:
   description: >
-    For each finished report, call the save_report tool to write it to
-    disk and the store_finding tool to record it in the findings database
-    with its title, target ({target}), severity, and status "draft". If
-    there were no validated findings, do not create any records — just
-    confirm that nothing was stored and why.
+    For each report with an APPROVED or REVISED verdict from the reviewer,
+    call the save_report tool to write it to disk and the store_finding
+    tool to record it in the findings database with its title, target
+    ({target}), severity, and status "draft". Skip any report marked
+    REJECTED-DUPLICATE — do not store it, just note which existing finding
+    id it duplicates. If there were no approved reports, do not create any
+    records — just confirm that nothing was stored and why.
   expected_output: >
     Confirmation for each report saved, including the file path returned
-    by save_report and the database record id returned by store_finding.
+    by save_report and the database record id returned by store_finding,
+    plus a one-line note for anything skipped as a duplicate.
   agent: archivist
   context:
     - documentation_task
+    - review_task
