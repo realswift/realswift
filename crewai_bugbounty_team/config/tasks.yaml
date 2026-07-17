@@ -3,13 +3,14 @@ recon_task:
     Investigate {target} for the bug bounty program described in the scope
     file. Use the scope_check tool first to confirm {target} is authorized.
     If it is not authorized, stop immediately and report that instead of
-    any findings. If it is authorized, use the http_recon tool (and the
-    web_search tool if available) to gather passive, non-intrusive evidence
-    only — response headers, security misconfigurations, exposed
-    directories/files that are safe to request, outdated/known-vulnerable
-    software versions, etc. Never attempt exploitation, brute forcing, or
-    high-volume requests. Produce a list of candidate leads, each with the
-    exact evidence you observed (not assumptions).
+    any findings. If it is authorized, use the http_recon tool for headers
+    and the exposure_check tool for common sensitive-file exposure —
+    exposure_check already rules out single-page-app catch-all false
+    positives for you, so trust its "NEEDS MANUAL REVIEW" vs "not a real
+    exposure" verdicts rather than treating every HTTP 200 as a hit. Never
+    attempt exploitation, brute forcing, or high-volume requests. Produce a
+    list of candidate leads, each with the exact evidence you observed (not
+    assumptions).
   expected_output: >
     A numbered list of candidate leads for {target}. Each lead states: what
     was observed, the exact evidence (header value, response snippet, URL),

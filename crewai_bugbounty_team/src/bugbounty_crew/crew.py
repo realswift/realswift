@@ -1,6 +1,7 @@
 from crewai import Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
 
+from bugbounty_crew.tools.exposure_tool import ExposureCheckTool
 from bugbounty_crew.tools.recon_tool import HttpReconTool
 from bugbounty_crew.tools.report_tool import SaveReportTool
 from bugbounty_crew.tools.review_tool import ListFindingsTool, LogEfficiencyNoteTool
@@ -19,7 +20,7 @@ class BugBountyCrew:
     def recon_specialist(self) -> Agent:
         return Agent(
             config=self.agents_config["recon_specialist"],
-            tools=[ScopeCheckTool(), HttpReconTool()],
+            tools=[ScopeCheckTool(), HttpReconTool(), ExposureCheckTool()],
             verbose=True,
         )
 
